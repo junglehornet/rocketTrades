@@ -13,6 +13,14 @@ on:
         description: 'Run publishMods in dry-run mode (no actual upload)'
         type: boolean
         default: true
+      platform:
+        description: 'Which platform(s) to publish to'
+        type: choice
+        options:
+          - both
+          - modrinth
+          - curseforge
+        default: both
 
 permissions:
   contents: read
@@ -118,4 +126,13 @@ jobs:
           MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
           CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
           PUBLISH_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
-        run: ./gradlew :${{ matrix.target }}:publishMods -Pmod_version=${{ env.MOD_VERSION }} --no-daemon
+        run: |
+          PLATFORM="${{ github.event_name == 'workflow_dispatch' && inputs.platform || 'both' }}"
+          if [ "$PLATFORM" = "modrinth" ]; then
+            TASK="publishModrinth"
+          elif [ "$PLATFORM" = "curseforge" ]; then
+            TASK="publishCurseforge"
+          else
+            TASK="publishMods"
+          fi
+          ./gradlew :${{ matrix.target }}:${TASK} -Pmod_version=${{ env.MOD_VERSION }} --no-daemon
