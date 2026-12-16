@@ -50,7 +50,7 @@ Built jars are collected in `build/libs/`.
 
 ## Releasing (GitHub Actions)
 
-Pushing a `v*` tag to the `prod` branch automatically builds all targets and publishes them to Modrinth and CurseForge. Configure these repository settings in GitHub:
+Publishing a GitHub Release targeting a tag on the `prod` branch automatically builds all targets and publishes them to Modrinth and CurseForge using the GitHub Release notes as the changelog. Configure these repository settings in GitHub:
 
 - **Secrets:** `MODRINTH_TOKEN`, `CURSEFORGE_TOKEN`
 - **Variables:** `MODRINTH_PROJECT_ID`, `CURSEFORGE_PROJECT_ID`
