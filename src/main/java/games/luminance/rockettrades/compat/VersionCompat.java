@@ -21,6 +21,7 @@ import net.minecraft.world.item.trading.MerchantOffer;
 
 //? if >=1.21.11 {
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
@@ -44,6 +45,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 
 public final class VersionCompat {
     private VersionCompat() {}
@@ -230,14 +232,11 @@ public final class VersionCompat {
         return registry.containsKey(id);
     }
 
-    public static boolean hasCommandPermission(CommandSourceStack source) {
-        if (source.getServer().isSingleplayer()) {
-            return true;
-        }
+    public static Predicate<CommandSourceStack> commandRequirement() {
         //? if >=1.21.11 {
-        return source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+        return Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER));
         //?} else {
-        /*return source.hasPermission(2);
+        /*return source -> source.hasPermission(2) || source.getServer().isSingleplayer();
         *///?}
     }
 

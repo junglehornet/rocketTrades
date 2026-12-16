@@ -18,7 +18,7 @@ import java.util.List;
 
 @Mixin(Villager.class)
 public abstract class VillagerMixin {
-    @Inject(method = "updateTrades", at = @At("TAIL"))
+    @Inject(method = "updateTrades", at = @At("RETURN"))
     private void rockettrades$injectCustomTrades(ServerLevel level, CallbackInfo ci) {
         Villager self = (Villager) (Object) this;
         String professionId = VersionCompat.getVillagerProfessionId(self);
