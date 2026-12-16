@@ -106,6 +106,8 @@ publishMods {
         projectId.set(providers.environmentVariable("CURSEFORGE_PROJECT_ID").orElse(property("curseforge_project_id").toString()))
         accessToken.set(providers.environmentVariable("CURSEFORGE_TOKEN"))
         minecraftVersions.addAll(pubVersions)
+        client.set(false)
+        server.set(true)
         requires("fabric-api")
     }
 }
